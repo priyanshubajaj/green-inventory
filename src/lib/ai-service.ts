@@ -1,4 +1,11 @@
 import OpenAI from "openai";
+import {
+  validatedJSONCall,
+  validatedTextCall,
+  CategorySignature,
+  ReorderReasonSignature,
+  BatchSummarySignature,
+} from "./ai-validate";
 
 const CATEGORY_KEYWORDS: Record<string, string[]> = {
   perishable: [
@@ -53,10 +60,6 @@ function fallbackRecycleTip(category: string): string {
   );
 }
 
-/**
- * Singleton Azure OpenAI client — mirrors the Python llm_chat pattern:
- *   Client(base_url=AZURE_OPENAI_ENDPOINT, api_key=AZURE_OPENAI_API_KEY)
- */
 export function getClient(): OpenAI | null {
   const baseURL = process.env.AZURE_OPENAI_ENDPOINT;
   const apiKey = process.env.AZURE_OPENAI_API_KEY;
@@ -75,9 +78,10 @@ export async function categorizeAndSuggest(
   }
 
   try {
-    const response = await client.chat.completions.create({
-      model: MODEL,
-      messages: [
+    const { data } = await validatedJSONCall(
+      client,
+      MODEL,
+      [
         {
           role: "system",
           content:
@@ -88,20 +92,9 @@ export async function categorizeAndSuggest(
           content: `Item: ${name}, Current category: ${userCategory}`,
         },
       ],
-
-      max_completion_tokens: 1024,
-      response_format: { type: "json_object" },
-    });
-
-    const result = JSON.parse(response.choices[0].message.content || "{}");
-    const validCategories = ["perishable", "office", "chemical", "equipment"];
-    const cat = validCategories.includes(result.category)
-      ? result.category
-      : userCategory;
-    return {
-      category: cat,
-      recycle_suggestion: result.recycle_suggestion || fallbackRecycleTip(cat),
-    };
+      CategorySignature,
+    );
+    return data;
   } catch {
     const cat = fallbackCategorize(name) || userCategory;
     return { category: cat, recycle_suggestion: fallbackRecycleTip(cat) };
@@ -117,19 +110,14 @@ export async function generateReorderReasoning(
 ): Promise<string> {
   const client = getClient();
   if (!client) {
-    return fallbackReorderReason(
-      itemName,
-      supplierName,
-      urgencyDays,
-      price,
-      isSustainable
-    );
+    return fallbackReorderReason(itemName, supplierName, urgencyDays, price, isSustainable);
   }
 
   try {
-    const response = await client.chat.completions.create({
-      model: MODEL,
-      messages: [
+    const { data } = await validatedTextCall(
+      client,
+      MODEL,
+      [
         {
           role: "system",
           content:
@@ -140,19 +128,11 @@ export async function generateReorderReasoning(
           content: `Item: ${itemName}, Supplier: ${supplierName}, Delivery: arrives before ${urgencyDays.toFixed(0)} day deadline, Price: $${price.toFixed(2)}/unit, Sustainable: ${isSustainable}`,
         },
       ],
-
-      max_completion_tokens: 1024,
-    });
-
-    return response.choices[0].message.content?.trim() || fallbackReorderReason(itemName, supplierName, urgencyDays, price, isSustainable);
-  } catch {
-    return fallbackReorderReason(
-      itemName,
-      supplierName,
-      urgencyDays,
-      price,
-      isSustainable
+      ReorderReasonSignature,
     );
+    return data;
+  } catch {
+    return fallbackReorderReason(itemName, supplierName, urgencyDays, price, isSustainable);
   }
 }
 
@@ -190,9 +170,10 @@ export async function batchReorderSummary(
       )
       .join("\n");
 
-    const response = await client.chat.completions.create({
-      model: MODEL,
-      messages: [
+    const { data } = await validatedTextCall(
+      client,
+      MODEL,
+      [
         {
           role: "system",
           content:
@@ -200,11 +181,9 @@ export async function batchReorderSummary(
         },
         { role: "user", content: itemsText },
       ],
-
-      max_completion_tokens: 1024,
-    });
-
-    return response.choices[0].message.content?.trim() || fallbackBatchSummary(suggestions);
+      BatchSummarySignature,
+    );
+    return data;
   } catch {
     return fallbackBatchSummary(suggestions);
   }

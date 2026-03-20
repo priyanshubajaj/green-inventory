@@ -207,7 +207,7 @@ Next.js 16 (App Router)
 
 ## AI Disclosure
 
-- **Did you use an AI assistant?** Yes — Claude Code for code generation, debugging, and iteration
+- **Did you use an AI assistant?** Yes — AI coding assistant for code generation, debugging, and iteration
 - **How did you verify suggestions?** Reviewed all generated code line by line, ran the full test suite (10 tests), manually tested every API endpoint with curl, and verified UI behavior in the browser
 - **Example of a rejected suggestion:** The AI initially used `useCallback` + `useEffect` for data fetching in React components, which violated Next.js 16's ESLint rule `react-hooks/set-state-in-effect`. I refactored all three affected components to use inline async functions within `useEffect` with cleanup flags, matching the pattern recommended by the framework's docs.
 

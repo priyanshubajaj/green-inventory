@@ -3,6 +3,7 @@ import { getDb } from "@/lib/database";
 import { enrichItem } from "@/lib/enrich";
 import { ItemRow } from "@/lib/types";
 import { getClient } from "@/lib/ai-service";
+import { validatedTextCall, ChatReplySignature } from "@/lib/ai-validate";
 
 function getInventoryContext(): string {
   const db = getDb();
@@ -134,17 +135,14 @@ Answer questions concisely based on this data. If asked about reordering, consid
 
     messages.push({ role: "user", content: message });
 
-    const response = await client.chat.completions.create({
-      model: "gpt-5-mini",
+    const { data: reply } = await validatedTextCall(
+      client,
+      "gpt-5-mini",
       messages,
+      ChatReplySignature,
+    );
 
-      max_completion_tokens: 1024,
-    });
-
-    return NextResponse.json({
-      reply: response.choices[0].message.content?.trim() || fallbackAnswer(message),
-      source: "ai",
-    });
+    return NextResponse.json({ reply, source: "ai" });
   } catch {
     return NextResponse.json({
       reply: fallbackAnswer(message),
