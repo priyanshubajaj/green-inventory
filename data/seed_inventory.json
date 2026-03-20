@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Organic Apples",
+    "category": "perishable",
+    "quantity": 5.0,
+    "unit": "kg",
+    "expiry_date": "2026-03-21",
+    "usage_rate_per_day": 2.0,
+    "cost_per_unit": 3.50,
+    "recycle_suggestion": "Bruised or overripe apples can be composted or used in baking. Donate excess to a local food bank before expiry.",
+    "notes": "Local farm supply"
+  },
+  {
+    "name": "Soy Milk",
+    "category": "perishable",
+    "quantity": 2.0,
+    "unit": "liters",
+    "expiry_date": "2026-03-19",
+    "usage_rate_per_day": 0.5,
+    "cost_per_unit": 2.80,
+    "recycle_suggestion": "Expired soy milk should be poured down the drain with running water. Rinse and recycle the carton via curbside recycling.",
+    "notes": "Expires today — use or donate"
+  },
+  {
+    "name": "Recycled Paper",
+    "category": "office",
+    "quantity": 200,
+    "unit": "pcs",
+    "expiry_date": null,
+    "usage_rate_per_day": 30,
+    "cost_per_unit": 0.05,
+    "recycle_suggestion": "Print double-sided to halve consumption. Used sheets go into paper recycling; shredded paper can be composted.",
+    "notes": "A4 sheets"
+  },
+  {
+    "name": "Eco Cleaning Spray",
+    "category": "chemical",
+    "quantity": 1.5,
+    "unit": "liters",
+    "expiry_date": "2026-03-22",
+    "usage_rate_per_day": 0.5,
+    "cost_per_unit": 8.00,
+    "recycle_suggestion": "Use up remaining product before disposing. Rinse the empty bottle and recycle the plastic. Switch to refill pouches to cut packaging waste.",
+    "notes": "Biodegradable formula"
+  },
+  {
+    "name": "Compostable Bags",
+    "category": "office",
+    "quantity": 10,
+    "unit": "pcs",
+    "expiry_date": "2026-04-15",
+    "usage_rate_per_day": 3.0,
+    "cost_per_unit": 0.30,
+    "recycle_suggestion": "These bags break down in industrial composting facilities. Do not mix with regular plastic recycling.",
+    "notes": "Biodegradable waste bags"
+  },
+  {
+    "name": "LED Light Bulbs",
+    "category": "equipment",
+    "quantity": 50,
+    "unit": "pcs",
+    "expiry_date": null,
+    "usage_rate_per_day": 1.0,
+    "cost_per_unit": 2.50,
+    "recycle_suggestion": "LEDs last years — repair fixtures before replacing bulbs. Dead bulbs contain no mercury and can go to e-waste recycling.",
+    "notes": "Energy efficient replacements"
+  },
+  {
+    "name": "Expired Yogurt",
+    "category": "perishable",
+    "quantity": 3.0,
+    "unit": "kg",
+    "expiry_date": "2026-03-15",
+    "usage_rate_per_day": 0.5,
+    "cost_per_unit": 4.20,
+    "recycle_suggestion": "Expired dairy should be composted, not sent to landfill. Rinse and recycle the container. Track waste to reduce over-ordering.",
+    "notes": "Past expiry — should be flagged as waste"
+  },
+  {
+    "name": "Hand Sanitizer",
+    "category": "chemical",
+    "quantity": 0.2,
+    "unit": "liters",
+    "expiry_date": "2026-06-01",
+    "usage_rate_per_day": 0.1,
+    "cost_per_unit": 5.00,
+    "recycle_suggestion": "Expired alcohol-based sanitizer is flammable — dispose at a hazardous waste drop-off. Buy pump-refill sizes to reduce plastic waste.",
+    "notes": "Alcohol-based, low stock"
+  }
+]

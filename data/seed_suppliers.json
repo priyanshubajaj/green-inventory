@@ -1,0 +1,39 @@
+{
+  "suppliers": [
+    {
+      "name": "GreenFarm Co",
+      "delivery_days": 1,
+      "is_sustainable": true,
+      "rating": 4.8
+    },
+    {
+      "name": "BulkWholesale Inc",
+      "delivery_days": 3,
+      "is_sustainable": false,
+      "rating": 4.2
+    },
+    {
+      "name": "EcoSupply Hub",
+      "delivery_days": 2,
+      "is_sustainable": true,
+      "rating": 4.5
+    },
+    {
+      "name": "QuickShip Direct",
+      "delivery_days": 1,
+      "is_sustainable": false,
+      "rating": 3.9
+    }
+  ],
+  "supplier_items": [
+    { "supplier": "GreenFarm Co", "item_name": "Organic Apples", "category": "perishable", "price_per_unit": 3.50, "min_order_quantity": 5 },
+    { "supplier": "GreenFarm Co", "item_name": "Soy Milk", "category": "perishable", "price_per_unit": 2.80, "min_order_quantity": 6 },
+    { "supplier": "BulkWholesale Inc", "item_name": "Recycled Paper", "category": "office", "price_per_unit": 0.05, "min_order_quantity": 500 },
+    { "supplier": "BulkWholesale Inc", "item_name": "Organic Apples", "category": "perishable", "price_per_unit": 2.90, "min_order_quantity": 20 },
+    { "supplier": "EcoSupply Hub", "item_name": "Eco Cleaning Spray", "category": "chemical", "price_per_unit": 8.00, "min_order_quantity": 2 },
+    { "supplier": "EcoSupply Hub", "item_name": "Compostable Bags", "category": "office", "price_per_unit": 0.30, "min_order_quantity": 50 },
+    { "supplier": "EcoSupply Hub", "item_name": "LED Light Bulbs", "category": "equipment", "price_per_unit": 2.50, "min_order_quantity": 10 },
+    { "supplier": "QuickShip Direct", "item_name": "Hand Sanitizer", "category": "chemical", "price_per_unit": 5.00, "min_order_quantity": 1 },
+    { "supplier": "QuickShip Direct", "item_name": "Recycled Paper", "category": "office", "price_per_unit": 0.06, "min_order_quantity": 100 }
+  ]
+}
